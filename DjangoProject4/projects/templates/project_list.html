@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+{% load tz %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Project List</title>
+</head>
+<body>
+<h1>Projects</h1>
+<a href="{% url 'create_project' %}">Create New Project</a>
+<h2>Or select a previous project</h2>
+<ul>
+{% for project in projects %}
+    <li>
+        <a href="{% url 'project_detail' project.slug %}">{{ project.title }}</a>
+        {{ project.title }}
+        {% timezone "America/Detroit" %}
+            ({{ project.date_created|date:"Y-m-d H:i" }})
+        {% endtimezone %}
+    </li>
+{% empty %}
+<li>No Projects yet.</li>
+{% endfor %}
+</ul>
+<a href="{% url 'home' %}">Return to home page</a>
+</body>
+</html>
+

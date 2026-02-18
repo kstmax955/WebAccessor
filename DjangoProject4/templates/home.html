@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+
+{% block title %}
+    Home
+{% endblock %}
+
+{% block content %}
+    <h1> Home </h1>
+    <p>Welcome to our Quality Assessor software!</p>
+
+    <p>This Quality Assessor tool evaluates website quality by assessing security, compatibility, accuracy, and portability, as discussed in Pressman and Maxim’s Software Engineering: A Practitioner’s Approach. It then provides a summary that highlights how well the website meets quality criteria, enabling users and instructors to identify strengths and areas for improvement.</p>
+
+    <p>The Quality Assessor will use the user’s ranking response, on a scale from 0 (does not meet criteria at all) to 4 (fully meets criteria), for 10 statements to generate a cumulative score. The resulting score will classify the website’s quality as "requires work" (score 0-60), "on the right track" (score 60-80), or "excellent" (score 80-100).</p>
+
+    <p>To begin your assessment, check out the <a href="/login_existing">Login</a> page.</p>
+
+    <p>To find out more about the website, check out the <a href="/faq">FAQ</a> page.</p>
+{% endblock %}

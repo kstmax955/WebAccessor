@@ -1,0 +1,22 @@
+
+<h1>{{ project.title }}</h1>
+<a href="{% url 'project_questionnaire' project.slug %}">Fill Questionnaire</a>
+<p><strong>Slug:</strong>{{ project.slug }}</p>
+<p><strong>Date Created:</strong>{{ project.date_created | date:"Y-m-d H:i" }}</p>
+
+{% if project.questionnaires.exists %}
+  <h2>Past Questionnaires:</h2>
+  <ul>
+    {% for q in project.questionnaires.all %}
+      <li>
+        <a href="{% url 'project_results' project.slug q.pk %}">Result from {{ q.created_at|date:"Y-m-d H:i" }}</a>
+        (Score: {{ q.total_score }}, Evaluation: {{ q.evaluation }})
+      </li>
+    {% endfor %}
+  </ul>
+{% else %}
+  <p>No questionnaires submitted yet for this project.</p>
+{% endif %}
+
+
+<a href="{% url 'project_list' %}">Back to Project List</a>

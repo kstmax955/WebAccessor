@@ -1,0 +1,22 @@
+<h1>Your Website Evaluation</h1>
+<p>Score: {{ current_results.total_score }}</p>
+<p>Percentage: {{ current_results.percentage|floatformat:2 }}%</p>
+<p>Evaluation: {{ current_results.evaluation }}</p>
+
+{% if previous_results %}
+    <h2>Previous Evaluations</h2>
+    <ul>
+        {% for result in previous_results %}
+            <li>
+                {{ result.created_at|date:"Y-m-d H:i" }}
+                - Score: {{ result.total_score }}
+                - Evaluation: {{ result.evaluation }}
+            </li>
+        {% endfor %}
+    </ul>
+{% else %}
+    <p>No previous results found for comparison.</p>
+{% endif %}
+<a href="{% url 'project_detail' project.slug %}">Back to project detail</a>
+<p></p>
+<a href = '{% url 'project_list' %}'>Back to project list</a>

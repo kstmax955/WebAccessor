@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Quality Assessor Questionnaire</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+<body>
+    <nav>
+        <h1>Quality Assessor</h1>
+    </nav>
+
+    <main>
+        <section>
+            <h2>Questionnaire</h2>
+            {% if total_score %}
+                <p class="score-message">
+                    Your total score is: {{ total_score }}<br>
+                    Evaluation: {{ evaluation }}
+                </p>
+            {% endif %}
+            {% if form.errors %}
+  <div class="form-errors" style="color:red;">
+    <ul>
+      {% for field in form %}
+        {% for error in field.errors %}
+          <li>{{ field.label }}: {{ error }}</li>
+        {% endfor %}
+      {% endfor %}
+      {% for error in form.non_field_errors %}
+        <li>{{ error }}</li>
+      {% endfor %}
+    </ul>
+  </div>
+{% endif %}
+
+            <form method="post">
+                {% csrf_token %}
+                <hr>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Question</th>
+                            <th>0<br>Strongly Disagree</th>
+                            <th>1<br>Disagree</th>
+                            <th>2<br>Neutral</th>
+                            <th>3<br>Agree</th>
+                            <th>4<br>Strongly Agree</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for field in form %}
+                            {% if field.name != 'question_id' %}
+                                <tr>
+                                    <td>{{ field.label }}</td>
+                                    <td colspan="5">{{ field }}</td>
+                                </tr>
+                                {% if field.errors %}
+                                    <td colspan="6" style="color: red;">{{ field.errors }}</td>
+                                {% endif %}
+                            {% endif %}
+                        {% endfor %}
+                    </tbody>
+                </table>
+                <button type="submit">Submit Questionnaire</button>
+            </form>
+        </section>
+    </main>
+</body>
+</html>
